@@ -7,8 +7,8 @@ Super admin analytics across six Aviritech projects, all in one place:
 | Artisan Hub | Supabase Postgres | Profiles, artisans, bookings, reviews, credit-pack purchases (₦) |
 | Aviri Team | MongoDB | Users, active users, streaks, tasks, focus hours, rooms |
 | EST Estates | Supabase Postgres | Estates, residents, gate entries, access codes, bill payments (₦) |
-| HRMS | MySQL | Organisations, plans, billing status, employees, payroll, leave |
-| Inventory | MySQL | Shops, subscriptions, shop users, sales value (₦), products |
+| HRMS | MySQL (via backend API) | Organisations, plans, billing status, employees, payroll, leave |
+| Inventory | MySQL (via backend API) | Shops, subscriptions, shop users, sales value (₦), products |
 | PropTech | Supabase Postgres | Organisations, users by role, properties, leases, rent, payments (₦) |
 
 Pages:
@@ -20,7 +20,8 @@ It only **reads** data. It never changes anything in the six projects.
 
 ## How it works
 
-- **Reading the projects:** each project has a connector in `src/lib/connectors/` that queries that project's database directly. It logs in as a **read-only database user** and runs inside a `READ ONLY` transaction that is always rolled back, so a write is blocked twice over.
+- **Reading the projects:** each project has a connector in `src/lib/connectors/`. For the Postgres and MongoDB projects it queries the database directly, logged in as a **read-only database user**; Postgres queries also run inside a `READ ONLY` transaction that is always rolled back.
+- **HRMS and Inventory** are different: their MySQL host blocks remote connections, so each Spring backend has a `ControlStatsController` (`GET /api/control/stats` on HRMS, `GET /control/stats` on Inventory). It runs a fixed set of SELECTs in a read-only transaction and returns the raw rows; the connector formats them. It needs the shared secret in the `X-Control-Token` header and answers 404 if the backend has no `aviri.control.token` set.
 - **Caching:** numbers are cached for 5 minutes. **Refresh** on any page fetches them again straight away. A project that fails to load isn't cached, so the next page load tries again.
 - **Failures:** if one project's database is down or not configured, that project shows "Error" or "Not set up" and everything else keeps working.
 - **Sign-in:** uses aviri-control's own Supabase project, and only emails listed in `SUPER_ADMIN_EMAILS` get in. Any other account is signed straight back out.
@@ -44,14 +45,21 @@ The scripts are in `db/readonly/`. Replace the placeholder password in each befo
 | Artisan Hub | `artisan-hub.postgres.sql` | Artisan Hub's Supabase SQL editor |
 | EST | `est.postgres.sql` | EST's Supabase SQL editor |
 | PropTech | `proptech.postgres.sql` | PropTech's Supabase SQL editor |
-| HRMS | `hrms.mysql.sql` | the HRMS MySQL server (or the hosting panel) |
-| Inventory | `inventory.mysql.sql` | the Inventory MySQL server (or the hosting panel) |
 | Aviri Team | `aviri-team.mongodb.js` | MongoDB Atlas, or mongosh |
 
 Network access the user has to allow:
-- **MySQL (HRMS and Inventory):** both databases are configured as `localhost` on their own servers. They have to accept remote connections from Vercel. On shared hosting this is usually a "Remote MySQL" setting in the panel. Vercel has no fixed IP addresses, so you'll need to allow any host (`%`) for this user only. If the host can't allow remote access at all, those two projects will show "Error". The fallback is a small `/admin/stats` endpoint on each Spring backend.
 - **MongoDB Atlas (Aviri Team):** add `0.0.0.0/0` under Network Access.
 - **Supabase (Artisan Hub, EST, PropTech):** use the pooler connection string in **session mode** (port 5432). The username is `aviri_control_ro.<project-ref>`.
+
+### 2b. HRMS and Inventory: turn on the stats endpoints
+
+No database user is needed. For each backend:
+
+1. Generate a long random token (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). Use a different one per backend.
+2. Give it to the backend as `aviri.control.token` (an `AVIRI_CONTROL_TOKEN` environment variable, or a line in the server's `application.properties`; don't commit it), then rebuild and redeploy.
+3. Set the same value in aviri-control as `HRMS_STATS_TOKEN` / `INVENTORY_STATS_TOKEN`, with `HRMS_STATS_URL` / `INVENTORY_STATS_URL` pointing at the endpoint.
+
+Check it: `curl -H "X-Control-Token: <token>" https://hrms-core.aviritech.com/api/control/stats` should return JSON; without the header it returns 401.
 
 ### 3. Environment variables
 

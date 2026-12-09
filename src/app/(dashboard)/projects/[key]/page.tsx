@@ -48,14 +48,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[key]
           <p className="mt-3 text-sm text-text-3">
             {report.status === "unconfigured" ? (
               <>
-                Create a read-only database user with the script in <code>db/readonly/</code>, then set{" "}
+                {meta.envVar.endsWith("_STATS_URL")
+                  ? "Deploy the backend's stats endpoint, then set "
+                  : "Create a read-only database user with the script in db/readonly/, then set "}
                 <code>{meta.envVar}</code> in the environment and redeploy.
               </>
             ) : (
               <>
-                Check that <code>{meta.envVar}</code> is correct, that the database accepts connections from this
-                server, and that the read-only user can read the tables. Failed reads are not cached, so reloading
-                retries.
+                Check that <code>{meta.envVar}</code> is correct,{" "}
+                {meta.envVar.endsWith("_STATS_URL")
+                  ? "that the backend is running with the stats endpoint, and that its token matches. "
+                  : "that the database accepts connections from this server, and that the read-only user can read the tables. "}
+                Failed reads are not cached, so reloading retries.
               </>
             )}
           </p>

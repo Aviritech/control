@@ -12,7 +12,6 @@
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "mongodb": "^7.9.1",
-    "mysql2": "^3.24.6",
     "next": "^16.4.6",
     "pg": "^8.23.1",
     "react": "19.2.8",
