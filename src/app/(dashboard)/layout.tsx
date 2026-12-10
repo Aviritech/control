@@ -3,10 +3,13 @@ import { ProjectDot } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
 import { getAllReports } from "@/lib/data";
 import { PROJECTS, projectColor } from "@/lib/projects";
+import { ThemeSwitch } from "@/components/theme-switch";
+import { getTheme } from "@/lib/theme";
 import { signOut } from "./actions";
 
 export default async function DashboardLayout({ children }: LayoutProps<"/">) {
   const admin = await requireAdmin();
+  const theme = await getTheme();
   const reports = await getAllReports();
   const statusByKey = new Map(reports.map((r) => [r.key, r.status]));
 
@@ -48,7 +51,8 @@ export default async function DashboardLayout({ children }: LayoutProps<"/">) {
           </div>
 
           <div className="mt-auto hidden border-t border-border pt-4 md:block">
-            <div className="truncate px-2.5 text-xs text-text-3" title={admin.email}>
+            <ThemeSwitch current={theme} />
+            <div className="mt-3 truncate px-2.5 text-xs text-text-3" title={admin.email}>
               {admin.email}
             </div>
             <form action={signOut}>

@@ -115,7 +115,7 @@ export default async function OverviewPage() {
             <Link
               key={r.key}
               href={`/projects/${r.key}`}
-              className="group rounded-xl border border-border bg-surface p-5 transition-colors hover:border-text-3"
+              className="group rounded-xl border border-border bg-surface p-(--pad) transition-colors hover:border-text-3"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">

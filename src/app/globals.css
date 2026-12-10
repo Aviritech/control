@@ -3,10 +3,12 @@
 /*
  * Design tokens. Series colours are the dataviz reference categorical palette,
  * slots 1-6 in fixed order, one per project (see src/lib/projects.ts).
- * Dark mode uses that palette's dark steps, not an automatic flip.
+ * The Command theme (data-theme on <html>) uses that palette's dark steps and
+ * a denser --pad; Calm is the light default. Neither follows the OS setting.
  */
 :root {
   color-scheme: light;
+  --pad: 1.25rem;
   --bg: #f4f4f2;
   --surface: #fcfcfb;
   --surface-2: #f0efec;
@@ -32,33 +34,32 @@
   --series-6: #008300;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #111110;
-    --surface: #1a1a19;
-    --surface-2: #232321;
-    --border: #2f2f2c;
-    --text: #f0efec;
-    --text-2: #c3c2b7;
-    --text-3: #96958c;
-    --accent: #3987e5;
-    --grid: #2a2a28;
+[data-theme="command"] {
+  color-scheme: dark;
+  --pad: 0.75rem;
+  --bg: #111110;
+  --surface: #1a1a19;
+  --surface-2: #232321;
+  --border: #2f2f2c;
+  --text: #f0efec;
+  --text-2: #c3c2b7;
+  --text-3: #96958c;
+  --accent: #3987e5;
+  --grid: #2a2a28;
 
-    --good: #4cc27a;
-    --warn: #e0a447;
-    --bad: #f07171;
-    --good-bg: #16301f;
-    --warn-bg: #33270f;
-    --bad-bg: #3a1919;
+  --good: #4cc27a;
+  --warn: #e0a447;
+  --bad: #f07171;
+  --good-bg: #16301f;
+  --warn-bg: #33270f;
+  --bad-bg: #3a1919;
 
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --series-5: #d55181;
-    --series-6: #0ca30c;
-  }
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #0ca30c;
 }
 
 @theme inline {

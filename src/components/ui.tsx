@@ -10,7 +10,7 @@ export function Card({ title, description, action, children, className = "" }: {
   className?: string;
 }) {
   return (
-    <section className={`rounded-xl border border-border bg-surface p-5 ${className}`}>
+    <section className={`rounded-xl border border-border bg-surface p-(--pad) ${className}`}>
       {(title || action) && (
         <header className="mb-4 flex items-start justify-between gap-4">
           <div>
@@ -27,7 +27,7 @@ export function Card({ title, description, action, children, className = "" }: {
 
 export function StatTile({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-border bg-surface p-5">
+    <div className="rounded-xl border border-border bg-surface p-(--pad)">
       <div className="text-xs font-medium text-text-2">{label}</div>
       <div className="tabular mt-2 text-2xl font-semibold tracking-tight">{value}</div>
       {sub && <div className="mt-1 text-xs text-text-3">{sub}</div>}
