@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { ContactCell, Delta, RevenueStatus } from "./ceo";
+import { CallTable, ContactCell, Delta, RevenueStatus } from "./ceo";
 
 afterEach(cleanup);
 
@@ -40,5 +40,28 @@ describe("RevenueStatus", () => {
     );
     expect(screen.getByText("Not billing yet")).toBeTruthy();
     expect(container.textContent).not.toContain("₦0");
+  });
+});
+
+describe("CallTable", () => {
+  it("encodes the customer id in the link", () => {
+    render(
+      <CallTable
+        showProject={false}
+        rows={[
+          {
+            customerId: "a/b?c#d",
+            name: "Ada",
+            reason: "owes",
+            detail: "Owes",
+            amountAtStake: 100,
+            urgencyDays: null,
+            contact: { name: null, phone: null, email: null },
+            project: "proptech",
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Ada" }).getAttribute("href")).toBe("/projects/proptech/customers/a%2Fb%3Fc%23d");
   });
 });

@@ -84,7 +84,7 @@ export function CallTable({ rows, showProject }: { rows: RankedCall[]; showProje
           {rows.map((r) => (
             <tr key={`${r.project}:${r.customerId}:${r.reason}`} className="border-b border-border last:border-0 align-top">
               <td className="py-2 pr-3 font-medium">
-                <Link href={`/projects/${r.project}/customers/${r.customerId}`} className="hover:underline">
+                <Link href={`/projects/${r.project}/customers/${encodeURIComponent(r.customerId)}`} className="hover:underline">
                   {r.name}
                 </Link>
               </td>
