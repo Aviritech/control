@@ -12,23 +12,41 @@ export type StatsPayload = Record<string, Row | Row[] | string>;
 
 const TIMEOUT_MS = 20_000;
 
-/** GET a backend's stats endpoint with its shared secret. */
-export async function fetchStats(url: string, tokenEnvVar: string): Promise<StatsPayload> {
+async function request(url: string, tokenEnvVar: string): Promise<Response> {
   const token = process.env[tokenEnvVar];
   if (!token) throw new Error(`${tokenEnvVar} is not set`);
 
-  const res = await fetch(url, {
+  return fetch(url, {
     headers: { "X-Control-Token": token, Accept: "application/json" },
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+}
 
+function fail(res: Response, tokenEnvVar: string): never {
   if (res.status === 401) throw new Error(`HTTP 401: the backend rejected ${tokenEnvVar}`);
   if (res.status === 404) {
     throw new Error("HTTP 404: the stats endpoint isn't deployed, or aviri.control.token isn't set on the backend");
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status} from the stats endpoint`);
+  throw new Error(`HTTP ${res.status} from the stats endpoint`);
+}
 
+/** GET a backend's stats endpoint with its shared secret. */
+export async function fetchStats(url: string, tokenEnvVar: string): Promise<StatsPayload> {
+  const res = await request(url, tokenEnvVar);
+  if (!res.ok) fail(res, tokenEnvVar);
+  return (await res.json()) as StatsPayload;
+}
+
+/**
+ * GET a backend's per-customer stats route. Returns null when the backend answers 400
+ * (malformed id) or 404 (no such customer). A 404 can also mean the route isn't deployed
+ * or the token isn't set there; the overview's own stats call reports that case.
+ */
+export async function fetchCustomerStats(url: string, tokenEnvVar: string): Promise<StatsPayload | null> {
+  const res = await request(url, tokenEnvVar);
+  if (res.status === 400 || res.status === 404) return null;
+  if (!res.ok) fail(res, tokenEnvVar);
   return (await res.json()) as StatsPayload;
 }
 

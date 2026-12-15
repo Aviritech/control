@@ -1,0 +1,84 @@
+{
+  "since": "2026-11-11 00:00:00",
+  "today": "2026-12-10",
+  "windows": {
+    "currentStart": "2026-12-01 00:00:00",
+    "currentEnd": "2026-12-11 00:00:00",
+    "previousStart": "2026-11-01 00:00:00",
+    "previousEnd": "2026-11-11 00:00:00"
+  },
+  "shops": { "total": 6, "active": 4, "new30": 1, "trial": 2, "sub_value": 40000 },
+  "users": { "total": 20, "new30": 3, "active": 15 },
+  "customers": { "total": 50 },
+  "products": { "total": 300 },
+  "sales": { "all_time": 9000000, "last30": 750000, "count30": 410 },
+  "signups": [{ "day": "2026-12-02", "value": 2 }],
+  "moneySeries": [{ "day": "2026-12-02", "value": 120000 }],
+  "subStatus": [
+    { "label": "ACTIVE", "value": 4 },
+    { "label": "EXPIRED", "value": 2 }
+  ],
+  "subType": [
+    { "label": "MONTHLY", "value": 3 },
+    { "label": "FREE_TRIAL", "value": 2 },
+    { "label": "QUARTERLY", "value": 1 }
+  ],
+  "shopType": [{ "label": "Inventory", "value": 6 }],
+  "tenantRows": [
+    { "id": 1, "shop_name": "Mama Put Stores", "shop_type": "Inventory", "is_active": 1, "subscription_type": "MONTHLY", "subscription_status": "ACTIVE", "subscription_end_date": "2026-12-13", "time_created": "2026-01-05T10:00:00Z", "sales30": 500000, "users": 3, "revenue": 45000 },
+    { "id": 2, "shop_name": "Lapsed Ltd", "shop_type": "Inventory", "is_active": 0, "subscription_type": "MONTHLY", "subscription_status": "EXPIRED", "subscription_end_date": "2026-11-20", "time_created": "2026-02-01T10:00:00Z", "sales30": 0, "users": 2, "revenue": 15000 },
+    { "id": 3, "shop_name": "Retry Mart", "shop_type": "Inventory", "is_active": 1, "subscription_type": "MONTHLY", "subscription_status": "ACTIVE", "subscription_end_date": "2027-01-05", "time_created": "2026-03-01T10:00:00Z", "sales30": 100000, "users": 1, "revenue": 10000 },
+    { "id": 4, "shop_name": "Busy Trial", "shop_type": "Inventory", "is_active": 1, "subscription_type": "FREE_TRIAL", "subscription_status": "ACTIVE", "subscription_end_date": "2026-12-25", "time_created": "2026-11-25T10:00:00Z", "sales30": 150000, "users": 2, "revenue": 0 },
+    { "id": 5, "shop_name": "Failed Checkout Co", "shop_type": "Inventory", "is_active": 1, "subscription_type": "MONTHLY", "subscription_status": "ACTIVE", "subscription_end_date": "2027-02-01", "time_created": "2026-04-01T10:00:00Z", "sales30": 0, "users": 4, "revenue": 25000 },
+    { "id": 6, "shop_name": "Quiet Shop", "shop_type": "Inventory", "is_active": 1, "subscription_type": "FREE_TRIAL", "subscription_status": "EXPIRED", "subscription_end_date": "2026-12-01", "time_created": "2026-11-01T10:00:00Z", "sales30": 0, "users": 1, "revenue": 0 }
+  ],
+  "revenueMonth": { "cur": 35000, "prev": 25000 },
+  "revenueAllTime": { "total": 95000, "payments": 7, "missing_amount": 1, "missing_shop": 1 },
+  "revenueDaily": [
+    { "day": "2026-11-20", "value": 10000 },
+    { "day": "2026-12-03", "value": 25000 },
+    { "day": "2026-12-08", "value": 10000 }
+  ],
+  "revenueByPlan": [
+    { "label": "Inventory", "value": 80000 },
+    { "label": "Not recorded", "value": 15000 }
+  ],
+  "topPayers": [
+    { "shop_id": 1, "shop_name": "Mama Put Stores", "value": 45000 },
+    { "shop_id": 5, "shop_name": "Failed Checkout Co", "value": 25000 },
+    { "shop_id": 2, "shop_name": "Lapsed Ltd", "value": 15000 },
+    { "shop_id": 3, "shop_name": "Retry Mart", "value": 10000 }
+  ],
+  "growthMonth": {
+    "new_users_cur": 3, "new_users_prev": 5,
+    "new_shops_cur": 1, "new_shops_prev": 1,
+    "active_shops_cur": 3, "active_shops_prev": 4,
+    "paying_shops_cur": 2, "paying_shops_prev": 2
+  },
+  "failedCheckouts": [
+    { "shop_id": 5, "shop_name": "Failed Checkout Co", "subscription_amount": 25000, "last_paid": 25000, "attempts": 2, "last_attempt": "2026-12-06T09:00:00Z" }
+  ],
+  "lapsed": [
+    { "shop_id": 2, "shop_name": "Lapsed Ltd", "subscription_status": "EXPIRED", "subscription_type": "MONTHLY", "subscription_end_date": "2026-11-20", "subscription_amount": 15000 }
+  ],
+  "trialEnded": [
+    { "shop_id": 6, "shop_name": "Quiet Shop", "subscription_status": "EXPIRED", "subscription_end_date": "2026-12-01" }
+  ],
+  "expiringSoon": [
+    { "shop_id": 1, "shop_name": "Mama Put Stores", "subscription_type": "MONTHLY", "subscription_amount": 15000, "subscription_end_date": "2026-12-13" }
+  ],
+  "activityByShop": [
+    { "shop_id": 1, "shop_name": "Mama Put Stores", "subscription_type": "MONTHLY", "subscription_status": "ACTIVE", "cur": 40, "prev": 50 },
+    { "shop_id": 3, "shop_name": "Retry Mart", "subscription_type": "MONTHLY", "subscription_status": "ACTIVE", "cur": 4, "prev": 20 },
+    { "shop_id": 4, "shop_name": "Busy Trial", "subscription_type": "FREE_TRIAL", "subscription_status": "ACTIVE", "cur": 120, "prev": 0 },
+    { "shop_id": 5, "shop_name": "Failed Checkout Co", "subscription_type": "MONTHLY", "subscription_status": "ACTIVE", "cur": 10, "prev": 12 }
+  ],
+  "contacts": [
+    { "shop_id": 1, "shop_contact": "Ada Obi", "shop_phone": "08030000001", "shop_email": "shop1@example.com", "first_name": "Ada", "last_name": "Obi", "phone_number": "08031111111", "email": "ada@example.com" },
+    { "shop_id": 2, "shop_contact": "Bayo Ade", "shop_phone": "08030000002", "shop_email": "shop2@example.com", "first_name": null, "last_name": null, "phone_number": null, "email": null },
+    { "shop_id": 3, "shop_contact": "Chi", "shop_phone": "08030000003", "shop_email": "shop3@example.com", "first_name": "Chi", "last_name": "No Last Name", "phone_number": "08033333333", "email": "chi@example.com" },
+    { "shop_id": 4, "shop_contact": "Dayo", "shop_phone": "08030000004", "shop_email": "shop4@example.com", "first_name": "Dayo", "last_name": "K", "phone_number": "08034444444", "email": "dayo@example.com" },
+    { "shop_id": 5, "shop_contact": "Efe", "shop_phone": "08030000005", "shop_email": "shop5@example.com", "first_name": "Efe", "last_name": "U", "phone_number": "08035555555", "email": "efe@example.com" },
+    { "shop_id": 6, "shop_contact": "Funmi", "shop_phone": "08030000006", "shop_email": "shop6@example.com", "first_name": "Funmi", "last_name": "A", "phone_number": "08036666666", "email": "funmi@example.com" }
+  ]
+}
