@@ -59,7 +59,7 @@ No database user is needed. For each backend:
 2. Give it to the backend as `aviri.control.token` (an `AVIRI_CONTROL_TOKEN` environment variable, or a line in the server's `application.properties`; don't commit it), then rebuild and redeploy.
 3. Set the same value in aviri-control as `HRMS_STATS_TOKEN` / `INVENTORY_STATS_TOKEN`, with `HRMS_STATS_URL` / `INVENTORY_STATS_URL` pointing at the endpoint.
 
-Check it: `curl -H "X-Control-Token: <token>" https://hrms-core.aviritech.com/api/control/stats` should return JSON; without the header it returns 401.
+Check it: `curl -H "X-Control-Token: <token>" https://silverkuun-hrms-core.aviritech.com/api/control/stats` should return JSON; without the header it returns 401.
 
 ### 3. Environment variables
 
